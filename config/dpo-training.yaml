@@ -1,0 +1,53 @@
+# DPO Training Configuration for Qwen 7B Cleanup Agent
+
+# Model Configuration
+model_name_or_path: "Qwen/Qwen2.5-7B-Instruct"
+tokenizer_name: null
+cache_dir: "./model_cache"
+use_auth_token: false
+
+# Data Configuration
+dataset_path: "data/preference_pairs_all_5_types.jsonl"
+max_length: 1024
+max_prompt_length: 512
+max_completion_length: 512
+
+# DPO Training Configuration
+beta: 0.1 # DPO loss beta parameter
+use_lora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.1
+
+# Training Arguments
+output_dir: "./results/qwen-7b-dpo-cleanup"
+overwrite_output_dir: true
+num_train_epochs: 3
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5e-6
+weight_decay: 0.01
+warmup_ratio: 0.1
+lr_scheduler_type: "cosine"
+logging_steps: 10
+eval_strategy: "steps"
+eval_steps: 100
+save_strategy: "steps"
+save_steps: 500
+save_total_limit: 3
+load_best_model_at_end: true
+metric_for_best_model: "eval_loss"
+greater_is_better: false
+dataloader_num_workers: 4
+remove_unused_columns: false
+gradient_checkpointing: true
+fp16: false
+bf16: true
+seed: 42
+
+# Weights & Biases Configuration
+use_wandb: true
+wandb_project: "qwen-dpo-cleanup"
+wandb_run_name: "qwen-7b-dpo-5-prompt-types"
+report_to: "wandb"

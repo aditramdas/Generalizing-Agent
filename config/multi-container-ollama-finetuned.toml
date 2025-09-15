@@ -1,0 +1,22 @@
+dev = true
+model_name = "qwen2.5-coder:latest"  # Use existing Ollama model
+code_host_cache_path = "./code/multi-container/code/"
+container_ids = ["special-learn-compose_service-a_1", "special-learn-compose_service-b_1"]
+main_container_idx = 0
+
+# These 2 below are mutually exclusive
+dynamic_container = false
+docker_compose_dir = "./docker/special-learn-compose"  
+
+train_data_save_folder = "./data/multi-container/train_data/"
+
+[special_egc]
+count = 2
+max_retries = 3  # Reduced for faster execution
+
+[strategy_list]
+max_retries = 3  # Reduced for faster execution
+
+[strategy_code]
+count = 2
+max_retries = 3  # Reduced from 5 to 3 for faster execution
